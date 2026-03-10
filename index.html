@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- ========================= -->
+  <!-- DOCUMENT SETUP -->
+  <!-- ========================= -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="StudyPath - Academic Task Scheduling System for CSE Students">
+  <meta name="author" content="1st Year CSE Student">
+
+  <title>StudyPath - Academic Task Scheduler</title>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- ========================= -->
+  <!-- NAVIGATION BAR -->
+  <!-- ========================= -->
+  <nav class="navbar" role="navigation" aria-label="Main Navigation">
+    <div class="nav-container">
+      <a href="#" class="nav-brand">&#128218; StudyPath</a>
+      <span class="nav-info">
+        Active Tasks: <strong id="nav-task-count">0</strong>
+      </span>
+    </div>
+  </nav>
+
+  <!-- ========================= -->
+  <!-- HEADER SECTION -->
+  <!-- ========================= -->
+  <header class="site-header">
+    <h1>Adaptive Academic Task Scheduling System</h1>
+    <p>Plan your syllabus day-by-day. Add subjects, set deadlines, and track your progress.</p>
+    </header>
+
+  <!-- ========================= -->
+  <!-- MAIN PAGE CONTENT -->
+  <!-- ========================= -->
+  <main class="page-wrapper">
+
+    <!-- ========================= -->
+    <!-- DASHBOARD SECTION -->
+    <!-- ========================= -->
+    <section class="dashboard-section" aria-label="Dashboard">
+      <h2 class="section-title">&#128202; Dashboard</h2>
+
+      <div class="stats-grid">
+
+        <!-- Total Tasks -->
+        <div class="stat-card">
+          <span class="stat-icon">&#128203;</span>
+          <div>
+            <p class="stat-number" id="stat-total">0</p>
+            <p class="stat-label">Total Tasks</p>
+          </div>
+        </div>
+
+        <!-- Active Tasks -->
+        <div class="stat-card">
+          <span class="stat-icon">&#9889;</span>
+          <div>
+            <p class="stat-number" id="stat-active">0</p>
+            <p class="stat-label">In Progress</p>
+          </div>
+        </div>
+
+        <!-- Completed Tasks -->
+        <div class="stat-card">
+          <span class="stat-icon">&#10004;</span>
+          <div>
+            <p class="stat-number" id="stat-completed">0</p>
+            <p class="stat-label">Completed</p>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="quote-box" id="quote-text">
+        "The secret of getting ahead is getting started."
+      </p>
+    </section>
+
+    <!-- ========================= -->
+    <!-- TASK CREATION FORM -->
+    <!-- ========================= -->
+    <section class="form-section" aria-labelledby="form-heading">
+      <h2 class="section-title" id="form-heading">&#10133; Add New Task</h2>
+
+      <form id="task-form" class="task-form" novalidate aria-label="Add new academic task">
+
+        <!-- Task Type & Subject -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-type">Task Type <span class="required">*</span></label>
+            <input type="text" id="f-type" class="form-input" placeholder="Exam, Assignment, Quiz"
+              maxlength="60" autocomplete="off" aria-required="true" aria-describedby="err-type">
+            <span class="error-msg" id="err-type" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="f-subject">Subject Name <span class="required">*</span></label>
+            <input type="text" id="f-subject" class="form-input" placeholder="Mathematics, Physics, DBMS"
+              maxlength="80" autocomplete="off" aria-required="true" aria-describedby="err-subject">
+            <span class="error-msg" id="err-subject" role="alert"></span>
+          </div>
+        </div>
+
+        <!-- Deadline -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-deadline">Deadline Date <span class="required">*</span></label>
+            <input type="date" id="f-deadline" class="form-input" aria-required="true" aria-describedby="err-deadline">
+            <span class="error-msg" id="err-deadline" role="alert"></span>
+            <span class="deadline-hint" id="deadline-preview"></span>
+          </div>
+        </div>
+
+        <!-- Priority -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-priority">Priority <span class="required">*</span></label>
+            <select id="f-priority" class="form-input" aria-required="true" aria-describedby="err-priority">
+              <option value="">-- Select Priority --</option>
+              <option value="high">&#128308; High</option>
+              <option value="medium">&#128993; Medium</option>
+              <option value="low">&#128994; Low</option>
+            </select>
+            <span class="error-msg" id="err-priority" role="alert"></span>
+          </div>
+        </div>
+
+        <!-- Syllabus -->
+        <div class="form-row">
+          <div class="form-group full-width">
+            <label for="f-syllabus">Syllabus / Topics <span class="required">*</span></label>
+            <p class="form-hint">Enter one topic per line or separate using commas.</p>
+            <textarea id="f-syllabus" class="form-input" rows="6" maxlength="3000" aria-required="true"
+              aria-describedby="err-syllabus"></textarea>
+            <span class="error-msg" id="err-syllabus" role="alert"></span>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="form-row">
+          <div class="form-group">
+            <button type="submit" id="btn-submit" class="btn-primary">&#128197; Generate Study Plan</button>
+          </div>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- ========================= -->
+    <!-- TASK LIST SECTION -->
+    <!-- ========================= -->
+    <section class="tasks-section" aria-labelledby="tasks-heading">
+      <h2 class="section-title" id="tasks-heading">&#128218; My Study Tasks</h2>
+      <div id="tasks-container" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <!-- ========================= -->
+  <!-- DELETE CONFIRMATION MODAL -->
+  <!-- ========================= -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <p class="modal-icon">&#128465;</p>
+      <h3>Delete this task?</h3>
+      <p>All progress will be permanently removed.</p>
+      <div class="modal-buttons">
+        <button class="btn-cancel" id="btn-modal-cancel">Cancel</button>
+        <button class="btn-danger" id="btn-modal-confirm">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================= -->
+  <!-- TOAST NOTIFICATIONS -->
+  <!-- ========================= -->
+  <div id="toast-container"></div>
+
+  <!-- ========================= -->
+  <!-- FOOTER -->
+  <!-- ========================= -->
+  <footer class="site-footer">
+    <p><strong>StudyPath</strong> — Adaptive Academic Task Scheduling System</p>
+    <p>HTML • CSS • JavaScript</p>
+    <p class="footer-note">Data is stored in browser LocalStorage.</p>
+  </footer>
+
+  <!-- ========================= -->
+  <!-- JAVASCRIPT FILE -->
+  <!-- ========================= -->
+  <script src="app.js"></script>
+
+</body>
+
+</html>
